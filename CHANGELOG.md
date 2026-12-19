@@ -1,0 +1,14 @@
+# Change Log
+
+All notable changes to the "office-preview" extension will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0]
+
+### Added
+
+- Opens `.docx`, `.xlsx` and `.pptx` files read-only in a custom editor rendered by ibisOffice 0.8.13.
+- Uses the latest ibisOffice release on the npm registry: it is downloaded (about 44 MB) when a new version is found, checked against its integrity and kept until the next version. It is not bundled in the extension.
+- Reloads the preview when the file changes on disk, such as after a Pandoc rebuild.

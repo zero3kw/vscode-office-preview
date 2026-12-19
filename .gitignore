@@ -1,0 +1,24 @@
+# Whitelist: ignore every top-level entry, then re-include only what belongs in the repo.
+# `/*` matches only top-level entries, so re-including a directory includes its whole contents.
+/*
+
+# Directories
+!/.github/
+!/media/
+!/.vscode/
+/.vscode/*
+!/.vscode/launch.json
+
+# Root files
+!/.gitattributes
+!/.gitignore
+!/.nvmrc
+!/CHANGELOG.md
+!/LICENSE
+!/README.md
+!/extension.js
+!/package.json
+
+# Never track these, even inside re-included directories
+.DS_Store
+*.log

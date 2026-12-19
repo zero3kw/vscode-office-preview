@@ -1,0 +1,61 @@
+{
+  "name": "office-preview",
+  "displayName": "Office Preview",
+  "description": "Preview Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) inside VS Code. Powered by ibisOffice (https://github.com/ibisjp/ibis-office).",
+  "keywords": [
+    "docx",
+    "xlsx",
+    "pptx",
+    "word",
+    "excel",
+    "powerpoint",
+    "preview",
+    "pandoc",
+    "office"
+  ],
+  "version": "0.1.0",
+  "publisher": "zero3",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zero3kw/vscode-office-preview"
+  },
+  "bugs": {
+    "url": "https://github.com/zero3kw/vscode-office-preview/issues"
+  },
+  "homepage": "https://github.com/zero3kw/vscode-office-preview#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "extension.js",
+    "media/",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "officePreview.preview",
+        "displayName": "Office Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          },
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.pptx"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  }
+}
