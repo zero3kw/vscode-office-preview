@@ -16,6 +16,12 @@ Open a `.docx`, `.xlsx` or `.pptx` file from the Explorer.
 
 To open such a file with another editor, run **View: Reopen Editor With...** from the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS).
 
+## Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `officePreview.openBeside` | `false` | When a file opens in a group that already has other tabs, such as the document being edited, show the preview in the group to the right. |
+
 ## Limitations
 
 - The preview is drawn by ibisOffice, not by Microsoft Office, so layout can differ from Word, Excel or PowerPoint.

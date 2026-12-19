@@ -16,6 +16,12 @@ Visual Studio Code で Word、Excel、PowerPoint のファイル（`.docx`、`.x
 
 別のエディターで表示する場合は、コマンドパレット（`Ctrl+Shift+P`、macOS は `Cmd+Shift+P`）で **View: Reopen Editor With...** を実行します。
 
+## 設定
+
+| 設定 | 既定値 | 説明 |
+| --- | --- | --- |
+| `officePreview.openBeside` | `false` | 編集中の文書など、ほかのタブがあるグループでファイルを開いたとき、右のグループにプレビューを表示します。 |
+
 ## 制限事項
 
 - 描画エンジンが Microsoft Office と異なるため、レイアウトに差異が出る場合があります。

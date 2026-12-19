@@ -77,6 +77,20 @@ async function installEditor(storageDir) {
   return editor;
 }
 
+/**
+ * With `officePreview.openBeside`, a preview opened among other tabs (such as the source being edited) is closed
+ * and opened again in the group to the right. Returns true when it did so. (Moving the panel with reveal() leaves
+ * an empty tab behind.)
+ */
+function reopenBesideIfShared(uri, panel) {
+  if (!vscode.workspace.getConfiguration('officePreview').get('openBeside')) return false;
+  const group = vscode.window.tabGroups.all.find((g) => g.viewColumn === panel.viewColumn);
+  if (!group || group.tabs.length < 2) return false;
+  panel.dispose();
+  vscode.commands.executeCommand('vscode.openWith', uri, 'officePreview.preview', vscode.ViewColumn.Beside);
+  return true;
+}
+
 class OfficePreviewProvider {
   constructor(context) {
     this.storageDir = context.globalStorageUri.fsPath;
@@ -101,6 +115,7 @@ class OfficePreviewProvider {
   }
 
   async resolveCustomEditor(document, panel) {
+    if (reopenBesideIfShared(document.uri, panel)) return;
     const { webview } = panel;
     let editorDir;
     try {

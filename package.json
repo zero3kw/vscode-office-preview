@@ -13,7 +13,7 @@
     "pandoc",
     "office"
   ],
-  "version": "0.1.2",
+  "version": "0.2.0",
   "publisher": "zero3",
   "license": "AGPL-3.0-only",
   "icon": "icon.png",
@@ -58,6 +58,16 @@
         ],
         "priority": "default"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Office Preview",
+      "properties": {
+        "officePreview.openBeside": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the preview in the group to the right when it would open among other tabs, such as beside the document being edited."
+        }
+      }
+    }
   }
 }
