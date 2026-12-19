@@ -12,7 +12,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # gh release create
+      id-token: write # Marketplace Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,10 +30,9 @@ jobs:
 
       - run: npx --yes @vscode/vsce package --out "office-preview-${GITHUB_REF_NAME#v}.vsix"
 
+      # Trusted Publishing: the Marketplace trusts this repository's release.yml, so no token is stored.
       - name: Publish to the Marketplace
-        run: npx --yes @vscode/vsce publish --packagePath office-preview-*.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --oidc --packagePath office-preview-*.vsix
 
       - name: Create the GitHub Release
         run: |

@@ -25,7 +25,7 @@ code --install-extension office-preview-0.1.0.vsix
 
 ## リリース
 
-`package.json` の `version` と CHANGELOG.md を更新してコミットし、同じ番号のタグ（例 `v0.1.0`）をpushする。GitHub Actions がMarketplaceへ公開し、`.vsix` を添付したGitHub Releaseを作る。リポジトリのシークレット `VSCE_PAT` が必要。
+`package.json` の `version` と CHANGELOG.md を更新してコミットし、同じ番号のタグ（例 `v0.1.0`）をpushする。GitHub Actions がMarketplaceへ公開し、`.vsix` を添付したGitHub Releaseを作る。Marketplaceへの公開は Trusted Publishing（OIDC）で行うため、トークンは不要。publisher `zero3` の管理画面に、このリポジトリの `release.yml` を信頼するポリシーを登録しておく。
 
 ## ライセンス
 
