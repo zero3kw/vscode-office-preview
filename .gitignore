@@ -16,7 +16,10 @@
 !/CHANGELOG.md
 !/LICENSE
 !/README.md
+!/README.ja.md
 !/extension.js
+!/icon.png
+!/icon.svg
 !/package.json
 
 # Never track these, even inside re-included directories

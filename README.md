@@ -1,32 +1,54 @@
 # Office Preview
 
-VS Code内でWord、Excel、PowerPointのファイル（`.docx`、`.xlsx`、`.pptx`）をプレビューする拡張。描画は [ibisOffice](https://github.com/ibisjp/ibis-office)（Powered by ibisOffice）。
+English | [日本語](README.ja.md)
 
-- `.docx`、`.xlsx`、`.pptx` を開くと読み取り専用で表示
-- ファイルが更新されると自動で再読み込み（Pandocの再ビルド向け）
-- 文書はWebview内で処理し、外部に送信しない
+Preview Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) in Visual Studio Code. Rendering is powered by [ibisOffice](https://github.com/ibisjp/ibis-office).
 
-## 初回のダウンロード
+## Features
 
-ibisOfficeは拡張に同梱しない。VS Code起動後の最初のプレビュー時に npm レジストリで `@ibisjp/ibis-office` の最新版を確認し、手元にない版ならtarball（約44MB）をダウンロードして、レジストリが示すハッシュ（sha512）で検証してから、VS Codeの拡張用ストレージに展開する（約140MB）。古い版は削除する。レジストリに接続できないときは手元の版を使う。展開には `tar` コマンドを使う（macOS、Linux、Windows 10以降に標準搭載）。
+- Opens `.docx`, `.xlsx` and `.pptx` files read-only in an editor tab.
+- Reloads the preview when the file changes on disk, so a document rebuilt by a tool such as Pandoc is shown as soon as it is written.
+- Documents are rendered inside the editor tab. The extension does not upload them.
 
-ibisOfficeは1.0.0より前のため、minorの版が上がると埋め込みAPIが変わり、プレビューが動かなくなることがある。
+## Usage
 
-## 開発
+1. Open a `.docx`, `.xlsx` or `.pptx` file from the Explorer. It opens in Office Preview.
+2. Rebuild or save the file with another tool. The preview reloads by itself.
 
-VS Codeでこのフォルダを開き、コマンドパレットの「Debug: Start Debugging」（F5）を実行すると、`../paper-template` を開いた拡張開発ホストが起動する。依存パッケージのインストールは不要。
+To open such a file with another editor, run **View: Reopen Editor With...** from the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS).
 
-## パッケージ
+## How it works
 
-```bash
-npx @vscode/vsce package   # office-preview-<version>.vsix を生成（同梱物は package.json の files）
-code --install-extension office-preview-0.1.0.vsix
-```
+ibisOffice is not bundled with the extension. The first preview after VS Code starts looks up the latest `@ibisjp/ibis-office` release on the npm registry. If that version is not installed yet, the extension downloads its tarball (about 44 MB), checks it against the sha512 integrity that the registry publishes, and unpacks it into the extension's global storage (about 140 MB). Older versions are then removed. When the registry cannot be reached, the installed version is used.
 
-## リリース
+## Limitations
 
-`package.json` の `version` と CHANGELOG.md を更新してコミットし、同じ番号のタグ（例 `v0.1.0`）をpushする。GitHub Actions がMarketplaceへ公開し、`.vsix` を添付したGitHub Releaseを作る。Marketplaceへの公開は Trusted Publishing（OIDC）で行うため、トークンは不要。publisher `zero3` の管理画面に、このリポジトリの `release.yml` を信頼するポリシーを登録しておく。
+- The preview is drawn by ibisOffice, not by Microsoft Office, so layout can differ from Word, Excel or PowerPoint. Check the final layout in Office.
+- ibisOffice is before 1.0, and a new minor version can change the interface the extension relies on. A new release can therefore stop the preview from working until the extension is updated.
+- The first preview needs a network connection to the npm registry.
+- Unpacking uses the `tar` command, which ships with macOS, Linux and Windows 10 or later.
+- Each preview tab runs its own copy of ibisOffice, so many open previews use a lot of memory.
 
-## ライセンス
+## Installation
 
-AGPL-3.0-only。ibisOffice（Copyright (c) ibis inc.、AGPL-3.0-only）は同梱せず、実行時にダウンロードする。ibisOfficeの名称とロゴは ibis inc. の商標であり、[TRADEMARK.md](https://github.com/ibisjp/ibis-office/blob/main/docs/TRADEMARK.md) に従う。
+Search for **Office Preview** in the Extensions view (`Ctrl+Shift+X`), or open Quick Open (`Ctrl+P`) and run `ext install zero3.office-preview`.
+
+## Development
+
+No packages need to be installed. Open this folder in VS Code and press `F5` to launch an Extension Development Host; it opens a sibling folder named `paper-template` (see `.vscode/launch.json`).
+
+To build a VSIX, run `npx @vscode/vsce package`. The files it includes are listed under `files` in `package.json`.
+
+### Releasing
+
+1. Set the new version in `package.json` and add a section for it to `CHANGELOG.md`.
+2. Commit, then push a tag with the same version: `git tag v0.2.0 && git push origin v0.2.0`.
+
+The `Release` workflow publishes the version to the Marketplace and creates a GitHub Release with the VSIX attached. It publishes with Trusted Publishing (OIDC), so no token is stored: the `zero3` publisher has a policy on the Marketplace that trusts this repository's `release.yml`.
+
+## License
+
+[AGPL-3.0-only](LICENSE)
+
+- ibisOffice is copyright ibis inc. and licensed under AGPL-3.0-only (or a commercial license). It is downloaded at run time and not included in this repository or the VSIX. The ibisOffice name and logo are trademarks of ibis inc.; see its [TRADEMARK.md](https://github.com/ibisjp/ibis-office/blob/main/docs/TRADEMARK.md).
+- The icon uses the Material Symbols `description` and `visibility` ([Apache License 2.0](https://github.com/google/material-design-icons)).
