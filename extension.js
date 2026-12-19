@@ -82,12 +82,17 @@ async function installEditor(storageDir) {
  * and opened again in the group to the right. Returns true when it did so. (Moving the panel with reveal() leaves
  * an empty tab behind.)
  */
-function reopenBesideIfShared(uri, panel) {
+async function reopenBesideIfShared(uri, panel) {
   if (!vscode.workspace.getConfiguration('officePreview').get('openBeside')) return false;
   const group = vscode.window.tabGroups.all.find((g) => g.viewColumn === panel.viewColumn);
   if (!group || group.tabs.length < 2) return false;
-  panel.dispose();
-  vscode.commands.executeCommand('vscode.openWith', uri, 'officePreview.preview', vscode.ViewColumn.Beside);
+  const tab = group.tabs.find(
+    (t) => t.input instanceof vscode.TabInputCustom && t.input.viewType === 'officePreview.preview' && t.input.uri.toString() === uri.toString(),
+  );
+  if (!tab) return false;
+  // Wait until the tab is gone: with workbench.editor.revealIfOpen, opening while it still exists reveals it instead.
+  await vscode.window.tabGroups.close(tab);
+  await vscode.commands.executeCommand('vscode.openWith', uri, 'officePreview.preview', vscode.ViewColumn.Beside);
   return true;
 }
 
@@ -115,7 +120,7 @@ class OfficePreviewProvider {
   }
 
   async resolveCustomEditor(document, panel) {
-    if (reopenBesideIfShared(document.uri, panel)) return;
+    if (await reopenBesideIfShared(document.uri, panel)) return;
     const { webview } = panel;
     let editorDir;
     try {
