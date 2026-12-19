@@ -7,27 +7,22 @@ Preview Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) in Visual S
 ## Features
 
 - Opens `.docx`, `.xlsx` and `.pptx` files read-only in an editor tab.
-- Reloads the preview when the file changes on disk, so a document rebuilt by a tool such as Pandoc is shown as soon as it is written.
-- Documents are rendered inside the editor tab. The extension does not upload them.
+- Reloads the preview when the file changes, for example after a Pandoc rebuild.
+- Renders documents inside the editor tab without uploading them.
 
 ## Usage
 
-1. Open a `.docx`, `.xlsx` or `.pptx` file from the Explorer. It opens in Office Preview.
-2. Rebuild or save the file with another tool. The preview reloads by itself.
+Open a `.docx`, `.xlsx` or `.pptx` file from the Explorer.
 
 To open such a file with another editor, run **View: Reopen Editor With...** from the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS).
 
-## How it works
-
-ibisOffice is not bundled with the extension. The first preview after VS Code starts looks up the latest `@ibisjp/ibis-office` release on the npm registry. If that version is not installed yet, the extension downloads its tarball (about 44 MB), checks it against the sha512 integrity that the registry publishes, and unpacks it into the extension's global storage (about 140 MB). Older versions are then removed. When the registry cannot be reached, the installed version is used.
-
 ## Limitations
 
-- The preview is drawn by ibisOffice, not by Microsoft Office, so layout can differ from Word, Excel or PowerPoint. Check the final layout in Office.
-- ibisOffice is before 1.0, and a new minor version can change the interface the extension relies on. A new release can therefore stop the preview from working until the extension is updated.
-- The first preview needs a network connection to the npm registry.
-- Unpacking uses the `tar` command, which ships with macOS, Linux and Windows 10 or later.
-- Each preview tab runs its own copy of ibisOffice, so many open previews use a lot of memory.
+- The preview is drawn by ibisOffice, not by Microsoft Office, so layout can differ from Word, Excel or PowerPoint.
+- The latest ibisOffice release is always used. ibisOffice is before 1.0, and a new minor version can change its interface.
+- ibisOffice is downloaded on the first preview and when a new version is released, so a network connection is needed.
+- Unpacking ibisOffice needs the `tar` command (included in macOS, Linux and Windows 10 or later).
+- Each preview tab loads its own copy of ibisOffice.
 
 ## Installation
 

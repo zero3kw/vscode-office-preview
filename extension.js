@@ -48,7 +48,7 @@ async function installEditor(storageDir) {
   const editor = editorOf(storageDir, release.version);
   if (await exists(editor)) return editor;
 
-  const title = `Office Preview: ibisOffice ${release.version} をダウンロードしています（約44MB）`;
+  const title = `Office Preview: ibisOffice ${release.version} をダウンロードしています`;
   await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title }, async () => {
     const response = await fetch(release.url);
     if (!response.ok) throw new Error(`${release.url}: HTTP ${response.status}`);
@@ -174,7 +174,7 @@ class OfficePreviewProvider {
 function activate(context) {
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider('officePreview.preview', new OfficePreviewProvider(context), {
-      // Keep the editor (a ~100 MB wasm) alive while the tab is hidden.
+      // Keep the editor (a large wasm) alive while the tab is hidden.
       webviewOptions: { retainContextWhenHidden: true },
     }),
   );

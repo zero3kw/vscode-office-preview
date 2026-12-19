@@ -16,5 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Opens `.docx`, `.xlsx` and `.pptx` files read-only in an editor tab rendered by ibisOffice.
-- Uses the latest ibisOffice release on the npm registry: it is downloaded (about 44 MB) when a new version is found, checked against its integrity and kept until the next version. It is not bundled in the extension.
+- Uses the latest ibisOffice release on the npm registry: it is downloaded when a new version is found, checked against its integrity and kept until the next version. It is not bundled in the extension.
 - Reloads the preview when the file changes on disk, such as after a Pandoc rebuild.
