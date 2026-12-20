@@ -21,6 +21,8 @@
 !/icon.png
 !/icon.svg
 !/package.json
+!/package.nls.json
+!/package.nls.ja.json
 
 # Never track these, even inside re-included directories
 .DS_Store
