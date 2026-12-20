@@ -8,6 +8,7 @@ Visual Studio Code で Word、Excel、PowerPoint のファイル（`.docx`、`.x
 
 - `.docx`、`.xlsx`、`.pptx` を読み取り専用でエディタータブに表示します。
 - Pandoc などでファイルを再生成すると、プレビューを自動リロードします。
+- PC の既定のアプリ（Word など）でファイルを開きます。
 - 文書を外部に送信せず、エディタータブ内で描画します。
 
 ## 使い方
@@ -15,6 +16,16 @@ Visual Studio Code で Word、Excel、PowerPoint のファイル（`.docx`、`.x
 エクスプローラーで `.docx`、`.xlsx`、`.pptx` を選択します。
 
 別のエディターで表示する場合は、コマンドパレット（`Ctrl+Shift+P`、macOS は `Cmd+Shift+P`）で **View: Reopen Editor With...** を実行します。
+
+PC の既定のアプリ（Word など）で開く場合は、エクスプローラーでファイルを右クリックして **既定のアプリで開く** を選択するか、プレビューのタイトルバーのボタンを使用します。
+
+Dev Container では、ファイルが、ワークスペースとしてマウントした PC のフォルダーにあることと、コンテナーにそのフォルダーのパスを渡すことが必要です。`devcontainer.json` に次の設定を追加し、コンテナーをリビルドします。
+
+```json
+"containerEnv": { "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}" }
+```
+
+GitHub Codespaces など、ほかのリモートウィンドウでは、ファイルが PC にないため、このコマンドを表示しません。
 
 ## 設定
 

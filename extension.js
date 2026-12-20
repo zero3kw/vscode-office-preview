@@ -96,6 +96,31 @@ async function reopenBesideIfShared(uri, panel) {
   return true;
 }
 
+/**
+ * Opens the file with the default application of the PC (Word for a .docx). In a Dev Container the file is opened
+ * by its path on the PC: LOCAL_WORKSPACE_FOLDER, set to ${localWorkspaceFolder} in devcontainer.json, is the
+ * workspace folder there. Without an argument (Command Palette) it opens the file of the active preview.
+ */
+async function openExternal(uri = vscode.window.tabGroups.activeTabGroup.activeTab?.input?.uri) {
+  let target = uri;
+  if (vscode.env.remoteName) {
+    const local = process.env.LOCAL_WORKSPACE_FOLDER;
+    const folder = vscode.workspace.getWorkspaceFolder(uri);
+    if (!local || !folder) {
+      vscode.window.showErrorMessage(
+        'Office Preview: PC 上のパスが分かりません。devcontainer.json の containerEnv に "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}" を設定し、コンテナーをリビルドしてください。',
+      );
+      return;
+    }
+    // Uri.file keeps the backslashes of a Windows path when it runs on the container's Linux.
+    // The vscode-local scheme names a file of the PC: VS Code reads a file: URI from the container as a file in the container.
+    target = vscode.Uri.joinPath(vscode.Uri.file(local.replace(/\\/g, '/')), path.relative(folder.uri.fsPath, uri.fsPath)).with({ scheme: 'vscode-local' });
+  }
+  if (!(await vscode.env.openExternal(target))) {
+    vscode.window.showErrorMessage(`Office Preview: ${target.fsPath} を開けませんでした。`);
+  }
+}
+
 class OfficePreviewProvider {
   constructor(context) {
     this.storageDir = context.globalStorageUri.fsPath;
@@ -197,6 +222,7 @@ function activate(context) {
       // Keep the editor (a large wasm) alive while the tab is hidden.
       webviewOptions: { retainContextWhenHidden: true },
     }),
+    vscode.commands.registerCommand('officePreview.openExternal', openExternal),
   );
 }
 

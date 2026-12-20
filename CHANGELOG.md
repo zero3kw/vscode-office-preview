@@ -5,6 +5,12 @@ All notable changes to the "office-preview" extension will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- **Open with Default App** command, in the Explorer context menu and on the title bar of a preview: opens the file with the default application of the PC, such as Word. In a Dev Container it needs `LOCAL_WORKSPACE_FOLDER` in the container.
+
 ## [0.2.2] - 2026-12-20
 
 ### Fixed

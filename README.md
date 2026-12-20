@@ -8,6 +8,7 @@ Preview Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) in Visual S
 
 - Opens `.docx`, `.xlsx` and `.pptx` files read-only in an editor tab.
 - Reloads the preview when the file changes, for example after a Pandoc rebuild.
+- Opens the file with the default application of the PC, such as Word.
 - Renders documents inside the editor tab without uploading them.
 
 ## Usage
@@ -15,6 +16,16 @@ Preview Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) in Visual S
 Open a `.docx`, `.xlsx` or `.pptx` file from the Explorer.
 
 To open such a file with another editor, run **View: Reopen Editor With...** from the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS).
+
+To open the file with the default application of the PC, such as Word, right-click it in the Explorer and select **Open with Default App**, or use the button on the title bar of the preview.
+
+In a Dev Container, the file must be in a folder of the PC that is mounted as the workspace, and the container needs the path of that folder. Set it in `devcontainer.json` and rebuild the container:
+
+```json
+"containerEnv": { "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}" }
+```
+
+The command is not shown in other remote windows, such as GitHub Codespaces, where the file is not on the PC.
 
 ## Settings
 
