@@ -52,4 +52,5 @@ The `Release` workflow publishes the version to the Marketplace and creates a Gi
 [AGPL-3.0-only](LICENSE)
 
 - ibisOffice is copyright ibis inc. and licensed under AGPL-3.0-only (or a commercial license). It is downloaded at run time and not included in this repository or the VSIX. The ibisOffice name and logo are trademarks of ibis inc.; see its [TRADEMARK.md](https://github.com/ibisjp/ibis-office/blob/main/docs/TRADEMARK.md).
+- Formulas are drawn with [STIX Two Math](https://github.com/stipub/stixfonts) (`media/STIXTwoMath-Regular.otf`), copyright The STIX Fonts Project Authors, licensed under the [SIL Open Font License 1.1](media/STIXTwoMath-OFL.txt).
 - The icon uses the Material Symbols `description` and `visibility` ([Apache License 2.0](https://github.com/google/material-design-icons)).

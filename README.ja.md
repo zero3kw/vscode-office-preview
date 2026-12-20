@@ -52,4 +52,5 @@ VSIX の作成は `npx @vscode/vsce package` です。同梱ファイルは `pac
 [AGPL-3.0-only](LICENSE)
 
 - ibisOffice の著作権は ibis inc. にあります。ライセンスは AGPL-3.0-only（または商用ライセンス）です。実行時にダウンロードし、このリポジトリと VSIX には同梱していません。ibisOffice の名称とロゴは ibis inc. の商標です（[TRADEMARK.md](https://github.com/ibisjp/ibis-office/blob/main/docs/TRADEMARK.md)）。
+- 数式は [STIX Two Math](https://github.com/stipub/stixfonts)（`media/STIXTwoMath-Regular.otf`）で描画します。著作権は The STIX Fonts Project Authors にあり、ライセンスは [SIL Open Font License 1.1](media/STIXTwoMath-OFL.txt) です。
 - アイコンは Material Symbols の `description` と `visibility` を使用しています（[Apache License 2.0](https://github.com/google/material-design-icons)）。

@@ -19,6 +19,7 @@ const handle = await mount(document.body, {
 window.addEventListener('message', async ({ data }) => {
   if (data.type !== 'load') return;
   try {
+    await window.officePreviewFontsReady; // set by shim.js
     const response = await fetch(data.url, { cache: 'no-store' });
     if (!response.ok) throw new Error(`${data.name}: HTTP ${response.status}`);
     await handle.load({
